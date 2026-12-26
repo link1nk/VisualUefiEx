@@ -170,6 +170,15 @@ FOLDERS = [
         ("StandaloneMmDriverEntryPoint", "MdePkg/Library/StandaloneMmDriverEntryPoint/StandaloneMmDriverEntryPoint.inf"),
         ("StandaloneMmServicesTableLib", "MdePkg/Library/StandaloneMmServicesTableLib/StandaloneMmServicesTableLib.inf"),
     ]),
+    ("13 - Network", [
+        ("DxeDpcLib", "NetworkPkg/Library/DxeDpcLib/DxeDpcLib.inf"),
+        ("DxeHttpIoLib", "NetworkPkg/Library/DxeHttpIoLib/DxeHttpIoLib.inf"),
+        ("DxeHttpLib", "NetworkPkg/Library/DxeHttpLib/DxeHttpLib.inf"),
+        ("DxeIpIoLib", "NetworkPkg/Library/DxeIpIoLib/DxeIpIoLib.inf"),
+        ("DxeNetLib", "NetworkPkg/Library/DxeNetLib/DxeNetLib.inf"),
+        ("DxeTcpIoLib", "NetworkPkg/Library/DxeTcpIoLib/DxeTcpIoLib.inf"),
+        ("DxeUdpIoLib", "NetworkPkg/Library/DxeUdpIoLib/DxeUdpIoLib.inf"),
+    ]),
 ]
 
 # Deterministic GUID generator
@@ -424,7 +433,7 @@ def write_props():
     <OPENSSL_PATH>$(EDK_PATH)\CryptoPkg\Library\OpensslLib\openssl</OPENSSL_PATH>
   </PropertyGroup>
   <PropertyGroup>
-    <IncludePath>$(EDK_PATH)\MdePkg\Include;$(EDK_PATH)\MdePkg\Include\X64;$(EDK_PATH)\MdeModulePkg\Include;$(EDK_PATH)\ShellPkg\Include;$(EDK_PATH)\CryptoPkg\Include;$(OPENSSL_PATH)\include</IncludePath>
+    <IncludePath>$(EDK_PATH)\MdePkg\Include;$(EDK_PATH)\MdePkg\Include\X64;$(EDK_PATH)\MdeModulePkg\Include;$(EDK_PATH)\ShellPkg\Include;$(EDK_PATH)\CryptoPkg\Include;$(EDK_PATH)\NetworkPkg\Include;$(OPENSSL_PATH)\include</IncludePath>
   </PropertyGroup>
   <PropertyGroup Label="Configuration">
     <ConfigurationType>StaticLibrary</ConfigurationType>
@@ -528,7 +537,7 @@ def write_props():
     <OPENSSL_PATH>$(EDK_PATH)\CryptoPkg\Library\OpensslLib\openssl</OPENSSL_PATH>
   </PropertyGroup>
   <PropertyGroup>
-    <IncludePath>$(EDK_PATH)\MdePkg\Include;$(EDK_PATH)\MdePkg\Include\X64;$(EDK_PATH)\MdeModulePkg\Include;$(EDK_PATH)\ShellPkg\Include;$(EDK_PATH)\CryptoPkg\Include;$(OPENSSL_PATH)\include</IncludePath>
+    <IncludePath>$(EDK_PATH)\MdePkg\Include;$(EDK_PATH)\MdePkg\Include\X64;$(EDK_PATH)\MdeModulePkg\Include;$(EDK_PATH)\ShellPkg\Include;$(EDK_PATH)\CryptoPkg\Include;$(EDK_PATH)\NetworkPkg\Include;$(OPENSSL_PATH)\include</IncludePath>
     <LibraryPath>$(VISUALUEFI_ROOT)\EDK-II\$(Platform)\$(Configuration)</LibraryPath>
   </PropertyGroup>
   <PropertyGroup Label="Configuration">

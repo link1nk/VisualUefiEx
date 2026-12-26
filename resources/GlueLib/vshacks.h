@@ -64,6 +64,9 @@ extern UINT64 _PCD_GET_MODE_64_PcdPciExpressBaseSize;
 extern UINT64 _PCD_GET_MODE_64_PcdSerialRegisterBase;
 extern UINT64 _PCD_GET_MODE_64_PcdCpuNumberOfReservedVariableMtrrs;
 
+extern UINT32 _PCD_GET_MODE_32_PcdHttpIoTimeout;
+extern UINT32 _PCD_GET_MODE_32_PcdMaxHttpChunkTransfer;
+
 extern VOID* _PCD_GET_MODE_PTR_PcdSerialPciDeviceInfo;
 
 extern CHAR8* gEfiCallerBaseName;

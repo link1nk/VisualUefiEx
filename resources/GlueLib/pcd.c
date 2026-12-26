@@ -127,3 +127,5 @@ BOOLEAN _PCD_GET_MODE_BOOL_PcdEdkiiFpdtStringRecordEnableOnly = FALSE;
 BOOLEAN _PCD_GET_MODE_BOOL_PcdEnforceSecureRngAlgorithms = TRUE;
 UINT16  _PCD_GET_MODE_16_PcdMaxPeiPerformanceLogEntries16 = 0;
 UINT8   _PCD_GET_MODE_8_PcdMaxPeiPerformanceLogEntries = 28;
+UINT32  _PCD_GET_MODE_32_PcdHttpIoTimeout = 5000;
+UINT32  _PCD_GET_MODE_32_PcdMaxHttpChunkTransfer = 0x0C00000;
