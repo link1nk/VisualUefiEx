@@ -2,26 +2,29 @@
 
 > **Modern, complete, 100% automated x86_64 UEFI development environment for Visual Studio 2022 using the latest EDK2 + OpenSSL 3.5.7.**
 
-`VisualUefiEx` is a complete, automated x86_64 UEFI development environment rebuilt from the ground up for the latest `tianocore/edk2` (and its tracked **OpenSSL 3.5.7** submodule), organized into **12 clean Solution Folders** with **134 x86_64 `.lib` libraries** — zero ARM/RISC-V/IA32 clutter.
+`VisualUefiEx` is a complete, automated x86_64 UEFI development environment rebuilt from the ground up for the latest `tianocore/edk2` (and its tracked **OpenSSL 3.5.7** submodule), organized into **15 clean Solution Folders** with **212 x86_64 `.lib` libraries** — zero ARM/RISC-V/IA32 clutter.
 
 - **Latest EDK2 + OpenSSL 3.5.7:** OpenSSL is pulled from EDK2's own submodule (`CryptoPkg/Library/OpensslLib/openssl`) guaranteeing exact version compatibility.
-- **134 x86_64 `.lib` Libraries (vs. 26):** Organized into 12 Solution Folders:
-  1. `01 - Core & Base` (19 libs, including `BaseLib`, `BaseMemoryLibRepStr`, `BaseMemoryLibOptDxe`, `BaseMemoryLibSse2`, `BasePeCoffLib`, `BaseRngLib`, `BaseSafeIntLib`, `BaseUefiDecompressLib`, `StackCheckLibNull`, ...)
-  2. `02 - Hardware, PCI & IO` (15 libs, including `BaseIoLibIntrinsic`, `BasePciExpressLib`, `BasePciSegmentLibPci`, `BaseSerialPortLib16550`, `SecPeiDxeTimerLibCpu`, `UefiScsiLib`, `UefiUsbLib`, ...)
+- **212 x86_64 `.lib` Libraries (vs. 26):** Organized into 15 Solution Folders:
+  1. `01 - Core & Base` (23 libs, including `BaseLib`, `BaseMemoryLibRepStr`, `BaseMemoryLibOptDxe`, `BaseMemoryLibSse2`, `BasePeCoffLib`, `BaseRngLib`, `BaseSafeIntLib`, `BaseUefiDecompressLib`, `LzmaCustomDecompressLib`, `FvLib`, `TdxLib`, `StackCheckLibNull`, ...)
+  2. `02 - Hardware, PCI & IO` (20 libs, including `BaseIoLibIntrinsic`, `BasePciExpressLib`, `BasePciSegmentLibPci`, `BaseSerialPortLib16550`, `SecPeiDxeTimerLibCpu`, `UefiScsiLib`, `UefiUsbLib`, `BaseS3IoLib`, `BaseS3PciLib`, ...)
   3. `03 - Debug & Print` (10 libs, including `BasePrintLib`, `BaseDebugLibSerialPort`, `UefiDebugLibConOut`, `UefiDebugLibStdErr`, `BasePostCodeLibPort80`, ...)
-  4. `04 - UEFI Core & Services` (15 libs, including `UefiLib`, `UefiRuntimeLib`, `UefiDevicePathLib`, `UefiFileHandleLib`, `DxeServicesLib`, `DxeHobLib`, `DxeHstiLib`, ...)
+  4. `04 - UEFI Core & Services` (21 libs, including `UefiLib`, `UefiRuntimeLib`, `UefiDevicePathLib`, `UefiFileHandleLib`, `DxeServicesLib`, `DxeHobLib`, `DxeHstiLib`, `UefiBootManagerLib`, `ImagePropertiesRecordLib`, `DxeS3BootScriptLib`, ...)
   5. `05 - Entry Points` (`UefiApplicationEntryPoint`, `UefiDriverEntryPoint`)
   6. `06 - UI, Graphics & HII` (`UefiHiiLib`, `UefiHiiServicesLib`, `UefiSortLib`, `BaseSortLib`, `BaseBmpSupportLib`, `FrameBufferBltLib`, `BootLogoLib`, `GptLib`, `ResetUtilityLib`)
-  7. `07 - Shell & Parsing` (`UefiShellLib`, `UefiShellCEntryLib`)
-  8. `08 - Crypto & OpenSSL` (`IntrinsicLib`, `OpensslLib`, `BaseCryptLib`, `RuntimeCryptLib`, `PeiCryptLib`, `SecCryptLib`, `SmmCryptLib`, `BaseHashApiLib`)
+  7. `07 - Shell & Parsing` (14 libs: `UefiShellLib`, `UefiShellCEntryLib`, `UefiShellCommandLib`, `UefiHandleParsingLib`, and all `UefiShell*CommandsLib` via built-in Python `.uni` AutoGen)
+  8. `08 - Crypto & OpenSSL` (`IntrinsicLib`, `OpensslLib`, `BaseCryptLib`, `RuntimeCryptLib`, `PeiCryptLib`, `SecCryptLib`, `SmmCryptLib`, `BaseHashApiLib`, `TlsLib`)
   9. `09 - Glue & Compatibility` (`GlueLib` with modern EDK2 PCDs, GUIDs, and `vshacks.h`)
-  10. `10 - PEI & SEC` (22 libs: `PeiCoreEntryPoint`, `PeimEntryPoint`, `PeiServicesLib`, `PeiHobLib`, `PeiMemoryLib`, `PeiPciLibPciCfg2`, `BaseMemoryLibOptPei`, ...)
-  11. `11 - DXE Core & Runtime` (15 libs: `DxeCoreEntryPoint`, `DxeCoreHobLib`, `DxeIoLibCpuIo2`, `DxeRngLib`, `DxeSmbusLib`, `DxeResetSystemLib`, `RuntimeResetSystemLib`, ...)
-  12. `12 - SMM & Standalone MM` (16 libs: `SmmServicesTableLib`, `SmmIoLib`, `SmmMemLib`, `SmmPciExpressLib`, `MmServicesTableLib`, `StandaloneMmCoreEntryPoint`, `StandaloneMmDriverEntryPoint`, ...)
+  10. `10 - PEI & SEC` (24 libs: `PeiCoreEntryPoint`, `PeimEntryPoint`, `PeiServicesLib`, `PeiHobLib`, `PeiMemoryLib`, `PeiPciLibPciCfg2`, `BaseMemoryLibOptPei`, `SmmLockBoxPeiLib`, ...)
+  11. `11 - DXE Core & Runtime` (16 libs: `DxeCoreEntryPoint`, `DxeCoreHobLib`, `DxeIoLibCpuIo2`, `DxeRngLib`, `DxeSmbusLib`, `DxeResetSystemLib`, `RuntimeResetSystemLib`, `SmmLockBoxDxeLib`, ...)
+  12. `12 - SMM & Standalone MM` (18 libs: `SmmServicesTableLib`, `SmmIoLib`, `SmmMemLib`, `SmmPciExpressLib`, `MmServicesTableLib`, `StandaloneMmCoreEntryPoint`, `StandaloneMmDriverEntryPoint`, `SmmLockBoxSmmLib`, ...)
+  13. `13 - Network` (7 libs: `DxeDpcLib`, `DxeHttpIoLib`, `DxeHttpLib`, `DxeIpIoLib`, `DxeNetLib`, `DxeTcpIoLib`, `DxeUdpIoLib`)
+  14. `14 - Security & TPM` (13 libs: `Tpm2CommandLib`, `Tpm2DeviceLibTcg2`, `Tpm2DeviceLibDTpm`, `Tpm12CommandLib`, `TcgStorageCoreLib`, `TcgStorageOpalLib`, `SecureBootVariableLib`, ...)
+  15. `15 - CPU & APIC` (25 libs: `BaseXApicLib`, `BaseXApicX2ApicLib`, `MtrrLib`, `CpuPageTableLib`, `DxeMpInitLib`, `PeiMpInitLib`, `DxeCpuExceptionHandlerLib`, `SmmCpuFeaturesLib`, `SmmRelocationLib`, ...)
 - **Environment variable:** Uses `VISUALUEFI_ROOT` pointing to the repository root.
 - **Two ready-to-use C++17 Project Templates:** `UEFI Application` and `UEFI Driver`.
 - **Clean centralized property sheets:** `props\VisualUefi.default.props` and `props\VisualUefi.props`.
-- **Smart `Setup.bat`:** Auto-detects `NASM_PREFIX`, initializes `edk2` + `openssl`, generates and compiles all 134 libraries in parallel (`/m`), sets `VISUALUEFI_ROOT`, and installs both VS 2022 templates.
+- **Smart `Setup.bat`:** Auto-detects `NASM_PREFIX`, initializes `edk2` + `openssl`, generates (including `.uni` HII AutoGen) and compiles all 212 libraries in parallel (`/m`), sets `VISUALUEFI_ROOT`, and installs both VS 2022 templates.
 
 ## Directory Structure
 
@@ -33,13 +36,13 @@ VisualUefiEx/
 ├── Setup.bat
 ├── debugger/                  # QEMU + OVMF + UefiShell.iso
 ├── edk2/                      # Cloned by Setup.bat: tianocore/edk2 (+ OpenSSL 3.5.7)
-├── EDK-II/                    # Generated by Setup.bat (134 x86_64 projects)
-│   ├── EDK-II.sln             # 74 x86_64 projects in 9 Solution Folders
+├── EDK-II/                    # Generated by Setup.bat (212 x86_64 projects)
+│   ├── EDK-II.sln             # 212 x86_64 projects in 15 Solution Folders
 │   ├── edk2.default.props
 │   ├── edk2.props
 │   ├── GlueLib/               # initlib.c, guid.c, pcd.c, vshacks.h
 │   ├── MSBuild/               # nasm.props, nasm.targets, nasm.xml
-│   └── <74 library folders>/
+│   └── <212 library folders>/
 ├── props/
 │   ├── VisualUefi.default.props
 │   └── VisualUefi.props
@@ -51,7 +54,7 @@ VisualUefiEx/
 ## Prerequisites
 
 - **Git**
-- **Python 3.x** (used by `Setup.bat` to generate `EDK-II.sln` and all 134 `.vcxproj` files)
+- **Python 3.x** (used by `Setup.bat` to generate `EDK-II.sln` and all 212 `.vcxproj` files)
 - **Visual Studio 2022** with **Desktop development with C++**
 - **NASM** (default path `C:\Program Files\NASM\` is auto-detected; otherwise set `NASM_PREFIX` with a trailing backslash)
 
@@ -65,8 +68,8 @@ cd VisualUefiEx
 
 `Setup.bat` will automatically:
 1. Clone `tianocore/edk2` (`--depth 1`) and initialize its `openssl` submodule (following EDK2's recommendation against `--recursive`).
-2. Generate `EDK-II\EDK-II.sln` and all 134 x86_64 `.vcxproj` projects via `scripts\generate_edk2_sln.py`.
-3. Compile all 134 x86_64 libraries in `EDK-II\EDK-II.sln` (`Release|x64`).
+2. Generate `EDK-II\EDK-II.sln` and all 212 x86_64 `.vcxproj` projects via `scripts\generate_edk2_sln.py`.
+3. Compile all 212 x86_64 libraries in `EDK-II\EDK-II.sln` (`Release|x64`).
 4. Set the persistent user environment variable `VISUALUEFI_ROOT`.
 5. Install the `UEFI Application` and `UEFI Driver` templates into Visual Studio 2022.
 
@@ -79,5 +82,5 @@ cd VisualUefiEx
 
 ## Notes
 
-- `UefiHandleParsingLib` is intentionally omitted because it depends on EDK2's Python `StrGather` AutoGen tool to generate `STR_*` HII string tokens.
-- `Thunk16.nasm` (legacy 16-bit real-mode thunk) is excluded from `BaseLib` because it requires C preprocessing (`cl /EP`) prior to NASM assembly.
+- `scripts\generate_edk2_sln.py` includes a built-in Python `.uni` AutoGen generator (`AutoGenStr.h` / `AutoGenStr.c`), enabling `UefiHandleParsingLib` and all `UefiShell*CommandsLib` libraries to compile without EDK2 `BaseTools`.
+- `FileExplorerLib` (depends on `VfrCompile.exe` for `.vfr` forms), `BaseFdtLib` / `BrotliCustomDecompressLib` (depend on uninitialized external submodules), and `Thunk16.nasm` (legacy 16-bit real-mode thunk requiring `cl /EP` preprocessing) are intentionally omitted.

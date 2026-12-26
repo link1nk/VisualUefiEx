@@ -70,7 +70,7 @@ if not exist "%VISUALUEFI_ROOT%\edk2\CryptoPkg\Library\OpensslLib\openssl\VERSIO
     )
 )
 
-:: 5. Generate EDK-II.sln & 134 x86_64 vcxproj files
+:: 5. Generate EDK-II.sln & 212 x86_64 vcxproj files
 echo.
 echo [+] Generating EDK-II.sln via Python...
 where python >nul 2>&1
@@ -116,7 +116,7 @@ echo [+] MSBuild found at: !MSBUILD!
 
 :: 6. Compile EDK-II.sln (Release|x64)
 echo.
-echo [+] Compiling EDK-II.sln (134 x86_64 libraries, parallel)...
+echo [+] Compiling EDK-II.sln (212 x86_64 libraries, parallel)...
 "!MSBUILD!" "%VISUALUEFI_ROOT%\EDK-II\EDK-II.sln" /p:Configuration=Release /p:Platform=x64 /m /nologo /v:minimal
 
 if errorlevel 1 (
