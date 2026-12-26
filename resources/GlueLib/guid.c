@@ -102,8 +102,50 @@ EFI_GUID gEfiFormBrowser2ProtocolGuid = EFI_FORM_BROWSER2_PROTOCOL_GUID;
 EFI_GUID gEdkiiIfrBitVarstoreGuid = EDKII_IFR_BIT_VARSTORE_GUID;
 
 #include <Protocol/Rng.h>
+#include <Protocol/SimpleNetwork.h>
+#include <Protocol/ManagedNetwork.h>
+#include <Protocol/Tcp4.h>
+#include <Protocol/Tcp6.h>
+#include <Protocol/Udp4.h>
+#include <Protocol/Ip4.h>
+#include <Protocol/Ip4Config2.h>
+#include <Protocol/Dhcp4.h>
+#include <Protocol/Dns4.h>
+#include <Protocol/Http.h>
+#include <Protocol/Tls.h>
+#include <Protocol/AdapterInformation.h>
+#include <Guid/SmBios.h>
 EFI_GUID gEfiCallerIdGuid = { 0x00000000, 0x0000, 0x0000, { 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00 } };
 EFI_GUID gEfiRngAlgorithmSp80090Ctr256Guid = EFI_RNG_ALGORITHM_SP800_90_CTR_256_GUID;
+EFI_GUID gEfiRngAlgorithmSp80090Hmac256Guid = EFI_RNG_ALGORITHM_SP800_90_HMAC_256_GUID;
+EFI_GUID gEfiRngAlgorithmSp80090Hash256Guid = EFI_RNG_ALGORITHM_SP800_90_HASH_256_GUID;
+EFI_GUID gEfiRngAlgorithmRaw = EFI_RNG_ALGORITHM_RAW;
+EFI_GUID gEfiRngAlgorithmArmRndr = { 0x43d2fde3, 0x9d4e, 0x4d79, { 0x02, 0x96, 0xa8, 0x9b, 0xca, 0x78, 0x08, 0x41 } };
+EFI_GUID gEfiRngProtocolGuid = EFI_RNG_PROTOCOL_GUID;
+EFI_GUID gEfiSimpleNetworkProtocolGuid = EFI_SIMPLE_NETWORK_PROTOCOL_GUID;
+EFI_GUID gEfiManagedNetworkProtocolGuid = EFI_MANAGED_NETWORK_PROTOCOL_GUID;
+EFI_GUID gEfiManagedNetworkServiceBindingProtocolGuid = EFI_MANAGED_NETWORK_SERVICE_BINDING_PROTOCOL_GUID;
+EFI_GUID gEfiTcp4ProtocolGuid = EFI_TCP4_PROTOCOL_GUID;
+EFI_GUID gEfiTcp4ServiceBindingProtocolGuid = EFI_TCP4_SERVICE_BINDING_PROTOCOL_GUID;
+EFI_GUID gEfiTcp6ProtocolGuid = EFI_TCP6_PROTOCOL_GUID;
+EFI_GUID gEfiTcp6ServiceBindingProtocolGuid = EFI_TCP6_SERVICE_BINDING_PROTOCOL_GUID;
+EFI_GUID gEfiUdp4ProtocolGuid = EFI_UDP4_PROTOCOL_GUID;
+EFI_GUID gEfiUdp4ServiceBindingProtocolGuid = EFI_UDP4_SERVICE_BINDING_PROTOCOL_GUID;
+EFI_GUID gEfiIp4ProtocolGuid = EFI_IP4_PROTOCOL_GUID;
+EFI_GUID gEfiIp4ServiceBindingProtocolGuid = EFI_IP4_SERVICE_BINDING_PROTOCOL_GUID;
+EFI_GUID gEfiIp4Config2ProtocolGuid = EFI_IP4_CONFIG2_PROTOCOL_GUID;
+EFI_GUID gEfiDhcp4ProtocolGuid = EFI_DHCP4_PROTOCOL_GUID;
+EFI_GUID gEfiDhcp4ServiceBindingProtocolGuid = EFI_DHCP4_SERVICE_BINDING_PROTOCOL_GUID;
+EFI_GUID gEfiDns4ProtocolGuid = EFI_DNS4_PROTOCOL_GUID;
+EFI_GUID gEfiDns4ServiceBindingProtocolGuid = EFI_DNS4_SERVICE_BINDING_PROTOCOL_GUID;
+EFI_GUID gEfiHttpProtocolGuid = EFI_HTTP_PROTOCOL_GUID;
+EFI_GUID gEfiHttpServiceBindingProtocolGuid = EFI_HTTP_SERVICE_BINDING_PROTOCOL_GUID;
+EFI_GUID gEfiTlsProtocolGuid = EFI_TLS_PROTOCOL_GUID;
+EFI_GUID gEfiTlsServiceBindingProtocolGuid = EFI_TLS_SERVICE_BINDING_PROTOCOL_GUID;
+EFI_GUID gEfiAdapterInformationProtocolGuid = EFI_ADAPTER_INFORMATION_PROTOCOL_GUID;
+EFI_GUID gEfiAdapterInfoMediaStateGuid = EFI_ADAPTER_INFO_MEDIA_STATE_GUID;
+EFI_GUID gEfiSmbiosTableGuid = SMBIOS_TABLE_GUID;
+EFI_GUID gEfiSmbios3TableGuid = SMBIOS3_TABLE_GUID;
 EFI_GUID gDefaultPKFileGuid  = { 0x85254ea7, 0x4759, 0x4fc4, { 0x82, 0xd4, 0x5e, 0xed, 0x5f, 0xb0, 0xa4, 0xa0 } };
 EFI_GUID gDefaultKEKFileGuid = { 0x6f64916e, 0x9f7a, 0x4c35, { 0xb9, 0x52, 0xcd, 0x04, 0x1e, 0xfb, 0x05, 0xa3 } };
 EFI_GUID gDefaultdbFileGuid  = { 0xc491d1b0, 0x6003, 0x4e42, { 0x9c, 0x0a, 0x20, 0x17, 0x02, 0x8e, 0x50, 0x3b } };
