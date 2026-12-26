@@ -123,6 +123,15 @@ extern UINT8 _PCD_GET_MODE_8_PcdCpuApLoopMode;
 extern UINT8 _PCD_GET_MODE_8_PcdCpuApTargetCstate;
 extern BOOLEAN _PCD_GET_MODE_BOOL_PcdCpuStackGuard;
 extern BOOLEAN _PCD_GET_MODE_BOOL_PcdCpuHotPlugSupport;
+extern UINT32 _PCD_GET_MODE_32_PcdShellFileOperationSize;
+extern UINT32 _PCD_GET_MODE_32_PcdShellVendorExtendedDecode;
+extern UINT8 _PCD_GET_MODE_8_PcdShellMapNameLength;
+extern UINT8 _PCD_GET_MODE_8_PcdShellProfileMask;
+extern UINT8 _PCD_GET_MODE_8_PcdShellSupportLevel;
+extern BOOLEAN _PCD_GET_MODE_BOOL_PcdShellDecodeIScsiMapNames;
+extern BOOLEAN _PCD_GET_MODE_BOOL_PcdShellIncludeNtGuids;
+extern BOOLEAN _PCD_GET_MODE_BOOL_PcdUsbExtendedDecode;
+extern VOID* _PCD_GET_MODE_PTR_PcdShellSupplier;
 extern UINT8 _PCD_VALUE_PcdCpuStackSwitchExceptionList[2];
 
 #define _PCD_SIZE_PcdCpuStackSwitchExceptionList 2

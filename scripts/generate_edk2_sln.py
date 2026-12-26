@@ -1,6 +1,7 @@
 import os
 import re
 import shutil
+import struct
 import uuid
 from pathlib import Path
 
@@ -112,6 +113,18 @@ FOLDERS = [
     ("07 - Shell & Parsing", [
         ("UefiShellLib", "ShellPkg/Library/UefiShellLib/UefiShellLib.inf"),
         ("UefiShellCEntryLib", "ShellPkg/Library/UefiShellCEntryLib/UefiShellCEntryLib.inf"),
+        ("UefiShellCommandLib", "ShellPkg/Library/UefiShellCommandLib/UefiShellCommandLib.inf"),
+        ("UefiHandleParsingLib", "ShellPkg/Library/UefiHandleParsingLib/UefiHandleParsingLib.inf"),
+        ("UefiShellAcpiViewCommandLib", "ShellPkg/Library/UefiShellAcpiViewCommandLib/UefiShellAcpiViewCommandLib.inf"),
+        ("UefiShellBcfgCommandLib", "ShellPkg/Library/UefiShellBcfgCommandLib/UefiShellBcfgCommandLib.inf"),
+        ("UefiShellDebug1CommandsLib", "ShellPkg/Library/UefiShellDebug1CommandsLib/UefiShellDebug1CommandsLib.inf"),
+        ("UefiShellDriver1CommandsLib", "ShellPkg/Library/UefiShellDriver1CommandsLib/UefiShellDriver1CommandsLib.inf"),
+        ("UefiShellInstall1CommandsLib", "ShellPkg/Library/UefiShellInstall1CommandsLib/UefiShellInstall1CommandsLib.inf"),
+        ("UefiShellLevel1CommandsLib", "ShellPkg/Library/UefiShellLevel1CommandsLib/UefiShellLevel1CommandsLib.inf"),
+        ("UefiShellLevel2CommandsLib", "ShellPkg/Library/UefiShellLevel2CommandsLib/UefiShellLevel2CommandsLib.inf"),
+        ("UefiShellLevel3CommandsLib", "ShellPkg/Library/UefiShellLevel3CommandsLib/UefiShellLevel3CommandsLib.inf"),
+        ("UefiShellNetwork1CommandsLib", "ShellPkg/Library/UefiShellNetwork1CommandsLib/UefiShellNetwork1CommandsLib.inf"),
+        ("UefiShellNetwork2CommandsLib", "ShellPkg/Library/UefiShellNetwork2CommandsLib/UefiShellNetwork2CommandsLib.inf"),
     ]),
     ("08 - Crypto & OpenSSL", [
         ("IntrinsicLib", "CryptoPkg/Library/IntrinsicLib/IntrinsicLib.inf"),
@@ -393,8 +406,22 @@ def extra_config_for(name: str):
             r"$(EDK_PATH)\ShellPkg\Include",
             r"$(EDK_PATH)\ShellPkg\Library\UefiHandleParsingLib",
         ])
-    if name == "UefiShellLib":
+    if name in (
+        "UefiShellLib",
+        "UefiShellCommandLib",
+        "UefiShellAcpiViewCommandLib",
+        "UefiShellBcfgCommandLib",
+        "UefiShellDebug1CommandsLib",
+        "UefiShellDriver1CommandsLib",
+        "UefiShellInstall1CommandsLib",
+        "UefiShellLevel1CommandsLib",
+        "UefiShellLevel2CommandsLib",
+        "UefiShellLevel3CommandsLib",
+        "UefiShellNetwork1CommandsLib",
+        "UefiShellNetwork2CommandsLib",
+    ):
         extra_inc.append(r"$(EDK_PATH)\ShellPkg\Include")
+        extra_inc.append(rf"$(EDK_PATH)\ShellPkg\Library\{name}")
     if name == "LzmaCustomDecompressLib":
         extra_inc.extend([
             r"$(EDK_PATH)\MdeModulePkg\Library\LzmaCustomDecompressLib",
@@ -422,9 +449,184 @@ def extra_config_for(name: str):
 
     return extra_inc, extra_defs, undef_defs, extra_opts, wpo
 
-def write_vcxproj(name: str, proj_guid: str, sources_c: list, sources_nasm: list):
+def _decode_uni_text(raw: bytes) -> str:
+    if raw.startswith(b"\xff\xfe") or raw.startswith(b"\xfe\xff"):
+        return raw.decode("utf-16", errors="ignore")
+    if raw.startswith(b"\xef\xbb\xbf"):
+        return raw.decode("utf-8-sig", errors="ignore")
+    if b"\x00" in raw[:100]:
+        return raw.decode("utf-16-le", errors="ignore")
+    return raw.decode("utf-8", errors="ignore")
+
+def _unescape_uni_str(s: str) -> str:
+    out = []
+    i = 0
+    while i < len(s):
+        if s[i] == "\\" and i + 1 < len(s):
+            nxt = s[i + 1]
+            if nxt == "n":
+                out.append("\n")
+            elif nxt == "r":
+                out.append("\r")
+            elif nxt == "t":
+                out.append("\t")
+            elif nxt == '"':
+                out.append('"')
+            elif nxt == "\\":
+                out.append("\\")
+            else:
+                out.append(nxt)
+            i += 2
+        else:
+            out.append(s[i])
+            i += 1
+    return "".join(out)
+
+def parse_uni_files(uni_paths: list) -> list:
+    """Return ordered list of (token_name, en_us_string) from .uni files."""
+    entries = {}
+    order = []
+    str_re = re.compile(r'^\s*#string\s+(\S+)\s+#language\s+(\S+)\s+(.*)$')
+    lang_re = re.compile(r'^\s*#language\s+(\S+)\s+(.*)$')
+    cur_token = None
+    cur_lang = None
+    cur_chunks = []
+
+    def flush():
+        nonlocal cur_token, cur_lang, cur_chunks
+        if cur_token and cur_lang and cur_lang.lower() in ("en-us", "eng", "en"):
+            val = _unescape_uni_str("".join(cur_chunks))
+            if cur_token not in entries:
+                order.append(cur_token)
+            entries[cur_token] = val
+        cur_chunks = []
+
+    for up in uni_paths:
+        text = _decode_uni_text(up.read_bytes())
+        for raw_line in text.splitlines():
+            line = ""
+            in_q = False
+            esc = False
+            idx = 0
+            while idx < len(raw_line):
+                ch = raw_line[idx]
+                if esc:
+                    line += ch
+                    esc = False
+                elif ch == "\\" and in_q:
+                    line += ch
+                    esc = True
+                elif ch == '"':
+                    in_q = not in_q
+                    line += ch
+                elif not in_q and raw_line[idx:idx+2] == "//":
+                    break
+                else:
+                    line += ch
+                idx += 1
+            line = line.strip()
+            if not line or line.startswith("/=#") or line.startswith("#langdef"):
+                continue
+
+            m = str_re.match(line)
+            if m:
+                flush()
+                cur_token, cur_lang, rest = m.group(1), m.group(2), m.group(3).strip()
+                if rest.startswith('"') and rest.endswith('"') and len(rest) >= 2:
+                    cur_chunks.append(rest[1:-1])
+                continue
+
+            m2 = lang_re.match(line)
+            if m2 and cur_token:
+                flush()
+                cur_lang, rest = m2.group(1), m2.group(2).strip()
+                if rest.startswith('"') and rest.endswith('"') and len(rest) >= 2:
+                    cur_chunks.append(rest[1:-1])
+                continue
+
+            if cur_token and line.startswith('"') and line.endswith('"') and len(line) >= 2:
+                cur_chunks.append(line[1:-1])
+
+        flush()
+        cur_token = None
+        cur_lang = None
+
+    return [(tok, entries[tok]) for tok in order]
+
+def generate_uni_autogen(name: str, inf_path: Path, proj_dir: Path):
+    """Generate AutoGenStr.h and AutoGenStr.c for libraries with .uni files."""
+    uni_paths = sorted(inf_path.parent.rglob("*.uni"))
+    if not uni_paths:
+        return False
+    tokens = parse_uni_files(uni_paths)
+    if not tokens:
+        return False
+
+    lang_ascii = b"en-US\x00"
+    hdr_size = 4 + 4 + 4 + 32 + 2 + len(lang_ascii)  # 52 bytes
+    blocks = bytearray()
+    blocks.append(0x14)  # EFI_HII_SIBT_STRING_UCS2
+    blocks.extend("English\x00".encode("utf-16-le"))
+    for _, text in tokens:
+        blocks.append(0x14)  # EFI_HII_SIBT_STRING_UCS2
+        blocks.extend((text + "\x00").encode("utf-16-le"))
+    blocks.append(0x00)  # EFI_HII_SIBT_END
+
+    pkg_len = hdr_size + len(blocks)
+    pkg = bytearray()
+    pkg.extend(struct.pack("<I", 4 + pkg_len))
+    pkg.extend(struct.pack("<I", (pkg_len & 0x00FFFFFF) | (0x04 << 24)))
+    pkg.extend(struct.pack("<I", hdr_size))
+    pkg.extend(struct.pack("<I", hdr_size))
+    pkg.extend(b"\x00" * 32)
+    pkg.extend(struct.pack("<H", 1))
+    pkg.extend(lang_ascii)
+    pkg.extend(blocks)
+
+    h_lines = [
+        "#pragma once",
+        "#ifndef STRING_TOKEN",
+        "#define STRING_TOKEN(t) t",
+        "#endif",
+        f"extern UINT8 {name}Strings[];",
+    ]
+    # Emit extern EFI_GUID declarations from [Guids] and [Protocols] in the .inf
+    inf_text = inf_path.read_text(encoding="utf-8", errors="ignore")
+    sec = None
+    seen_guids = set()
+    for raw_line in inf_text.splitlines():
+        line = raw_line.split("#", 1)[0].strip()
+        if not line:
+            continue
+        if line.startswith("[") and line.endswith("]"):
+            sec = line[1:-1].strip().lower()
+            continue
+        if sec in ("guids", "protocols"):
+            gname = line.split("|", 1)[0].strip()
+            if re.match(r"^[A-Za-z_][A-Za-z0-9_]*$", gname) and gname not in seen_guids:
+                seen_guids.add(gname)
+                h_lines.append(f"extern EFI_GUID {gname};")
+    for idx, (tok, _) in enumerate(tokens, start=2):
+        h_lines.append(f"#define {tok} 0x{idx:04X}")
+    (proj_dir / "AutoGenStr.h").write_text("\n".join(h_lines) + "\n", encoding="utf-8")
+
+    c_lines = [
+        "#include <Uefi.h>",
+        f"UINT8 {name}Strings[] = {{",
+    ]
+    for i in range(0, len(pkg), 16):
+        chunk = ", ".join(f"0x{b:02X}" for b in pkg[i:i+16])
+        c_lines.append(f"  {chunk},")
+    c_lines.append("};")
+    (proj_dir / "AutoGenStr.c").write_text("\n".join(c_lines) + "\n", encoding="utf-8")
+    return True
+
+def write_vcxproj(name: str, proj_guid: str, sources_c: list, sources_nasm: list, inf_path: Path = None):
     proj_dir = OUT_DIR / name
     proj_dir.mkdir(parents=True, exist_ok=True)
+    has_uni = generate_uni_autogen(name, inf_path, proj_dir) if inf_path is not None else False
+    if has_uni:
+        sources_c = list(sources_c) + ["AutoGenStr.c"]
     extra_inc, extra_defs, undef_defs, extra_opts, wpo = extra_config_for(name)
     has_nasm = len(sources_nasm) > 0
 
@@ -473,6 +675,8 @@ def write_vcxproj(name: str, proj_guid: str, sources_c: list, sources_nasm: list
         lines.append('      <ForcedIncludeFiles>$(SolutionDir)GlueLib\\vshacks.h;$(EDK_PATH)\\MdePkg\\Include\\Pi\\PiDxeCis.h;$(EDK_PATH)\\MdePkg\\Include\\Pi\\PiPeiCis.h;$(EDK_PATH)\\MdePkg\\Include\\Pi\\PiMmCis.h;$(EDK_PATH)\\MdePkg\\Include\\Pi\\PiStatusCode.h</ForcedIncludeFiles>')
     elif name == "PeiReportStatusCodeLib":
         lines.append('      <ForcedIncludeFiles>$(SolutionDir)GlueLib\\vshacks.h;$(EDK_PATH)\\MdePkg\\Include\\PiPei.h</ForcedIncludeFiles>')
+    elif has_uni:
+        lines.append('      <ForcedIncludeFiles>$(SolutionDir)GlueLib\\vshacks.h;$(ProjectDir)AutoGenStr.h</ForcedIncludeFiles>')
     if extra_defs:
         lines.append(f'      <PreprocessorDefinitions>{";".join(extra_defs)};%(PreprocessorDefinitions)</PreprocessorDefinitions>')
     if undef_defs:
@@ -490,17 +694,20 @@ def write_vcxproj(name: str, proj_guid: str, sources_c: list, sources_nasm: list
     lines.append('  </ItemDefinitionGroup>')
 
     if sources_c:
-        lines.append('  <ItemGroup>')
+        stem_counts = {}
         for s in sources_c:
-            if name == "OpensslLib" and s.endswith(r"OpensslStub\rand_pool.c"):
+            st = Path(s).stem.lower()
+            stem_counts[st] = stem_counts.get(st, 0) + 1
+        seen_stems = set()
+        lines.append('  <ItemGroup>')
+        for idx, s in enumerate(sources_c):
+            st = Path(s).stem.lower()
+            if stem_counts[st] > 1 and st in seen_stems:
                 lines.append(f'    <ClCompile Include="{s}">')
-                lines.append('      <ObjectFileName>$(IntDir)stub_rand_pool.obj</ObjectFileName>')
-                lines.append('    </ClCompile>')
-            elif name in ("DxeMpInitLib", "PeiMpInitLib") and s.endswith(r"X64\AmdSev.c"):
-                lines.append(f'    <ClCompile Include="{s}">')
-                lines.append('      <ObjectFileName>$(IntDir)x64_AmdSev.obj</ObjectFileName>')
+                lines.append(f'      <ObjectFileName>$(IntDir){idx}_{Path(s).stem}.obj</ObjectFileName>')
                 lines.append('    </ClCompile>')
             else:
+                seen_stems.add(st)
                 lines.append(f'    <ClCompile Include="{s}" />')
         lines.append('  </ItemGroup>')
 
@@ -813,7 +1020,7 @@ def main():
                 if not sources_c and not sources_nasm:
                     skipped.append((lib_name, f"{inf_rel} (no x64/MSFT sources)"))
                     continue
-                write_vcxproj(lib_name, p_guid, sources_c, sources_nasm)
+                write_vcxproj(lib_name, p_guid, sources_c, sources_nasm, inf_path)
 
             dep_section = ""
             if lib_name in ("BaseCryptLib", "RuntimeCryptLib", "PeiCryptLib", "SecCryptLib", "SmmCryptLib"):
