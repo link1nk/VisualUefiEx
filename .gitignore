@@ -1,0 +1,11 @@
+*.sdf
+*.opensdf
+*.suo
+*.opendb
+*.user
+*.VC.db
+.vs/
+EDK-II/
+x64/
+debugger/stderr.txt
+debugger/stdout.txt

@@ -1,0 +1,91 @@
+#ifndef _VISUALUEFI_VSHACKS_H_
+#define _VISUALUEFI_VSHACKS_H_
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+#include <Uefi.h>
+#include <Library/PcdLib.h>
+
+extern UINT32 _PCD_GET_MODE_32_PcdMaximumLinkedListLength;
+extern UINT32 _PCD_GET_MODE_32_PcdMaximumAsciiStringLength;
+extern UINT32 _PCD_GET_MODE_32_PcdMaximumUnicodeStringLength;
+extern UINT32 _PCD_GET_MODE_32_PcdUefiLibMaxPrintBufferSize;
+extern UINT32 _PCD_GET_MODE_32_PcdFixedDebugPrintErrorLevel;
+extern UINT32 _PCD_GET_MODE_32_PcdDebugPrintErrorLevel;
+extern UINT32 _PCD_GET_MODE_32_PcdMaximumDevicePathNodeCount;
+extern UINT32 _PCD_GET_MODE_32_PcdSpinLockTimeout;
+extern UINT8  _PCD_GET_MODE_8_PcdSpeculationBarrierType;
+extern UINT32 _PCD_GET_MODE_32_PcdMaximumGuidedExtractHandler;
+extern UINT32 _PCD_GET_MODE_32_PcdUsbTransferTimeoutValue;
+extern UINT32 _PCD_GET_MODE_32_PcdShellPrintBufferSize;
+extern UINT32 _PCD_GET_MODE_32_PcdSerialBaudRate;
+extern UINT32 _PCD_GET_MODE_32_PcdSerialClockRate;
+extern UINT32 _PCD_GET_MODE_32_PcdSerialExtendedTxFifoSize;
+extern UINT32 _PCD_GET_MODE_32_PcdSerialRegisterStride;
+extern UINT32 _PCD_GET_MODE_32_PcdFSBClock;
+extern UINT32 _PCD_GET_MODE_32_PcdHashApiLibPolicy;
+extern UINT32 _PCD_GET_MODE_32_PcdExtFpdtBootRecordPadSize;
+
+extern UINT16 _PCD_GET_MODE_16_PcdUefiFileHandleLibPrintBufferSize;
+extern UINT16 _PCD_GET_MODE_16_PcdShellPrintBufferSize;
+extern UINT16 _PCD_GET_MODE_16_PcdMaxPeiPerformanceLogEntries16;
+
+extern BOOLEAN _PCD_GET_MODE_BOOL_PcdVerifyNodeInList;
+extern BOOLEAN _PCD_GET_MODE_BOOL_PcdDriverDiagnosticsDisable;
+extern BOOLEAN _PCD_GET_MODE_BOOL_PcdComponentNameDisable;
+extern BOOLEAN _PCD_GET_MODE_BOOL_PcdComponentName2Disable;
+extern BOOLEAN _PCD_GET_MODE_BOOL_PcdUgaConsumeSupport;
+extern BOOLEAN _PCD_GET_MODE_BOOL_PcdDriverDiagnostics2Disable;
+extern BOOLEAN _PCD_GET_MODE_BOOL_PcdShellLibAutoInitialize;
+extern BOOLEAN _PCD_GET_MODE_BOOL_PcdValidateOrderedCollection;
+extern BOOLEAN _PCD_GET_MODE_BOOL_PcdSerialDetectCable;
+extern BOOLEAN _PCD_GET_MODE_BOOL_PcdSerialUseHardwareFlowControl;
+extern BOOLEAN _PCD_GET_MODE_BOOL_PcdSerialUseMmio;
+extern BOOLEAN _PCD_GET_MODE_BOOL_PcdEdkiiFpdtStringRecordEnableOnly;
+extern BOOLEAN _PCD_GET_MODE_BOOL_PcdEnforceSecureRngAlgorithms;
+
+extern UINT8 _PCD_GET_MODE_8_PcdDebugPropertyMask;
+extern UINT8 _PCD_GET_MODE_8_PcdDebugClearMemoryValue;
+extern UINT8 _PCD_GET_MODE_8_PcdPerformanceLibraryPropertyMask;
+extern UINT8 _PCD_GET_MODE_8_PcdPostCodePropertyMask;
+extern UINT8 _PCD_GET_MODE_8_PcdReportStatusCodePropertyMask;
+extern UINT8 _PCD_GET_MODE_8_PcdMaxPeiPerformanceLogEntries;
+extern UINT8 _PCD_GET_MODE_8_PcdPort80DataWidth;
+extern UINT8 _PCD_GET_MODE_8_PcdSerialFifoControl;
+extern UINT8 _PCD_GET_MODE_8_PcdSerialLineControl;
+extern UINT8 _PCD_GET_MODE_8_PcdSerialRegisterAccessWidth;
+extern UINT8 _PCD_GET_MODE_8_PcdControlFlowEnforcementPropertyMask;
+
+extern UINT64 _PCD_GET_MODE_64_PcdGuidedExtractHandlerTableAddress;
+extern UINT64 _PCD_GET_MODE_64_PcdPciExpressBaseAddress;
+extern UINT64 _PCD_GET_MODE_64_PcdPciExpressBaseSize;
+extern UINT64 _PCD_GET_MODE_64_PcdSerialRegisterBase;
+extern UINT64 _PCD_GET_MODE_64_PcdCpuNumberOfReservedVariableMtrrs;
+
+extern VOID* _PCD_GET_MODE_PTR_PcdSerialPciDeviceInfo;
+
+extern CHAR8* gEfiCallerBaseName;
+extern EFI_GUID gEfiCallerIdGuid;
+extern EFI_GUID gEfiRngAlgorithmSp80090Ctr256Guid;
+extern EFI_GUID gEfiEventVirtualAddressChangeGuid;
+
+#ifndef FeaturePcdGet
+#define FeaturePcdGet(TokenName) _PCD_GET_MODE_BOOL_##TokenName
+#endif
+#ifndef PcdGetBool
+#define PcdGetBool(TokenName) _PCD_GET_MODE_BOOL_##TokenName
+#endif
+#ifndef FixedPcdGetBool
+#define FixedPcdGetBool(TokenName) _PCD_GET_MODE_BOOL_##TokenName
+#endif
+#ifndef PcdGet8
+#define PcdGet8(TokenName) _PCD_GET_MODE_8_##TokenName
+#endif
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif // _VISUALUEFI_VSHACKS_H_
