@@ -32,6 +32,10 @@ FOLDERS = [
         ("RegisterFilterLibNull", "MdePkg/Library/RegisterFilterLibNull/RegisterFilterLibNull.inf"),
         ("StackCheckLibNull", "MdePkg/Library/StackCheckLibNull/StackCheckLibNull.inf"),
         ("CcProbeLibNull", "MdePkg/Library/CcProbeLibNull/CcProbeLibNull.inf"),
+        ("FvLib", "MdePkg/Library/FvLib/FvLib.inf"),
+        ("TdxLib", "MdePkg/Library/TdxLib/TdxLib.inf"),
+        ("JedecJep106Lib", "MdePkg/Library/JedecJep106Lib/JedecJep106Lib.inf"),
+        ("LzmaCustomDecompressLib", "MdeModulePkg/Library/LzmaCustomDecompressLib/LzmaCustomDecompressLib.inf"),
     ]),
     ("02 - Hardware, PCI & IO", [
         ("BaseIoLibIntrinsic", "MdePkg/Library/BaseIoLibIntrinsic/BaseIoLibIntrinsic.inf"),
@@ -49,6 +53,11 @@ FOLDERS = [
         ("SecPeiDxeTimerLibCpu", "MdePkg/Library/SecPeiDxeTimerLibCpu/SecPeiDxeTimerLibCpu.inf"),
         ("UefiScsiLib", "MdePkg/Library/UefiScsiLib/UefiScsiLib.inf"),
         ("UefiUsbLib", "MdePkg/Library/UefiUsbLib/UefiUsbLib.inf"),
+        ("BaseS3IoLib", "MdePkg/Library/BaseS3IoLib/BaseS3IoLib.inf"),
+        ("BaseS3PciLib", "MdePkg/Library/BaseS3PciLib/BaseS3PciLib.inf"),
+        ("BaseS3PciSegmentLib", "MdePkg/Library/BaseS3PciSegmentLib/BaseS3PciSegmentLib.inf"),
+        ("BaseS3SmbusLib", "MdePkg/Library/BaseS3SmbusLib/BaseS3SmbusLib.inf"),
+        ("BaseS3StallLib", "MdePkg/Library/BaseS3StallLib/BaseS3StallLib.inf"),
     ]),
     ("03 - Debug & Print", [
         ("BasePrintLib", "MdePkg/Library/BasePrintLib/BasePrintLib.inf"),
@@ -78,6 +87,12 @@ FOLDERS = [
         ("DxePcdLib", "MdePkg/Library/DxePcdLib/DxePcdLib.inf"),
         ("BasePcdLibNull", "MdePkg/Library/BasePcdLibNull/BasePcdLibNull.inf"),
         ("DxeHstiLib", "MdePkg/Library/DxeHstiLib/DxeHstiLib.inf"),
+        ("DxeCrc32GuidedSectionExtractLib", "MdeModulePkg/Library/DxeCrc32GuidedSectionExtractLib/DxeCrc32GuidedSectionExtractLib.inf"),
+        ("UefiBootManagerLib", "MdeModulePkg/Library/UefiBootManagerLib/UefiBootManagerLib.inf"),
+        ("ImagePropertiesRecordLib", "MdeModulePkg/Library/ImagePropertiesRecordLib/ImagePropertiesRecordLib.inf"),
+        ("DxeS3BootScriptLib", "MdeModulePkg/Library/PiDxeS3BootScriptLib/DxeS3BootScriptLib.inf"),
+        ("DxeSecurityManagementLib", "MdeModulePkg/Library/DxeSecurityManagementLib/DxeSecurityManagementLib.inf"),
+        ("BaseVariableFlashInfoLib", "MdeModulePkg/Library/BaseVariableFlashInfoLib/BaseVariableFlashInfoLib.inf"),
     ]),
     ("05 - Entry Points", [
         ("UefiApplicationEntryPoint", "MdePkg/Library/UefiApplicationEntryPoint/UefiApplicationEntryPoint.inf"),
@@ -107,6 +122,7 @@ FOLDERS = [
         ("SecCryptLib", "CryptoPkg/Library/BaseCryptLib/SecCryptLib.inf"),
         ("SmmCryptLib", "CryptoPkg/Library/BaseCryptLib/SmmCryptLib.inf"),
         ("BaseHashApiLib", "CryptoPkg/Library/BaseHashApiLib/BaseHashApiLib.inf"),
+        ("TlsLib", "CryptoPkg/Library/TlsLib/TlsLib.inf"),
     ]),
     ("09 - Glue & Compatibility", [
         ("GlueLib", None),  # Custom VisualUefiEx project
@@ -134,6 +150,8 @@ FOLDERS = [
         ("PeiDebugLibDebugPpi", "MdeModulePkg/Library/PeiDebugLibDebugPpi/PeiDebugLibDebugPpi.inf"),
         ("PeiDebugPrintHobLib", "MdeModulePkg/Library/PeiDebugPrintHobLib/PeiDebugPrintHobLib.inf"),
         ("BaseMemoryLibOptPei", "MdePkg/Library/BaseMemoryLibOptPei/BaseMemoryLibOptPei.inf"),
+        ("PeiCrc32GuidedSectionExtractLib", "MdeModulePkg/Library/PeiCrc32GuidedSectionExtractLib/PeiCrc32GuidedSectionExtractLib.inf"),
+        ("SmmLockBoxPeiLib", "MdeModulePkg/Library/SmmLockBoxLib/SmmLockBoxPeiLib.inf"),
     ]),
     ("11 - DXE Core & Runtime", [
         ("DxeCoreEntryPoint", "MdePkg/Library/DxeCoreEntryPoint/DxeCoreEntryPoint.inf"),
@@ -151,6 +169,7 @@ FOLDERS = [
         ("DxeRuntimePciExpressLib", "MdePkg/Library/DxeRuntimePciExpressLib/DxeRuntimePciExpressLib.inf"),
         ("RuntimeDxeReportStatusCodeLib", "MdeModulePkg/Library/RuntimeDxeReportStatusCodeLib/RuntimeDxeReportStatusCodeLib.inf"),
         ("RuntimeResetSystemLib", "MdeModulePkg/Library/RuntimeResetSystemLib/RuntimeResetSystemLib.inf"),
+        ("SmmLockBoxDxeLib", "MdeModulePkg/Library/SmmLockBoxLib/SmmLockBoxDxeLib.inf"),
     ]),
     ("12 - SMM & Standalone MM", [
         ("SmmServicesTableLib", "MdePkg/Library/SmmServicesTableLib/SmmServicesTableLib.inf"),
@@ -169,6 +188,8 @@ FOLDERS = [
         ("StandaloneMmCoreEntryPoint", "MdePkg/Library/StandaloneMmCoreEntryPoint/StandaloneMmCoreEntryPoint.inf"),
         ("StandaloneMmDriverEntryPoint", "MdePkg/Library/StandaloneMmDriverEntryPoint/StandaloneMmDriverEntryPoint.inf"),
         ("StandaloneMmServicesTableLib", "MdePkg/Library/StandaloneMmServicesTableLib/StandaloneMmServicesTableLib.inf"),
+        ("SmmLockBoxSmmLib", "MdeModulePkg/Library/SmmLockBoxLib/SmmLockBoxSmmLib.inf"),
+        ("SmmLockBoxStandaloneMmLib", "MdeModulePkg/Library/SmmLockBoxLib/SmmLockBoxStandaloneMmLib.inf"),
     ]),
     ("13 - Network", [
         ("DxeDpcLib", "NetworkPkg/Library/DxeDpcLib/DxeDpcLib.inf"),
@@ -178,6 +199,48 @@ FOLDERS = [
         ("DxeNetLib", "NetworkPkg/Library/DxeNetLib/DxeNetLib.inf"),
         ("DxeTcpIoLib", "NetworkPkg/Library/DxeTcpIoLib/DxeTcpIoLib.inf"),
         ("DxeUdpIoLib", "NetworkPkg/Library/DxeUdpIoLib/DxeUdpIoLib.inf"),
+    ]),
+    ("14 - Security & TPM", [
+        ("Tpm2CommandLib", "SecurityPkg/Library/Tpm2CommandLib/Tpm2CommandLib.inf"),
+        ("Tpm2HelpLib", "SecurityPkg/Library/Tpm2HelpLib/Tpm2HelpLib.inf"),
+        ("Tpm2DeviceLibTcg2", "SecurityPkg/Library/Tpm2DeviceLibTcg2/Tpm2DeviceLibTcg2.inf"),
+        ("Tpm2DeviceLibDTpm", "SecurityPkg/Library/Tpm2DeviceLibDTpm/Tpm2DeviceLibDTpm.inf"),
+        ("Tpm12CommandLib", "SecurityPkg/Library/Tpm12CommandLib/Tpm12CommandLib.inf"),
+        ("Tpm12DeviceLibTcg", "SecurityPkg/Library/Tpm12DeviceLibTcg/Tpm12DeviceLibTcg.inf"),
+        ("Tpm12DeviceLibDTpm", "SecurityPkg/Library/Tpm12DeviceLibDTpm/Tpm12DeviceLibDTpm.inf"),
+        ("TpmCommLib", "SecurityPkg/Library/TpmCommLib/TpmCommLib.inf"),
+        ("TcgStorageCoreLib", "SecurityPkg/Library/TcgStorageCoreLib/TcgStorageCoreLib.inf"),
+        ("TcgStorageOpalLib", "SecurityPkg/Library/TcgStorageOpalLib/TcgStorageOpalLib.inf"),
+        ("TcgEventLogRecordLib", "SecurityPkg/Library/TcgEventLogRecordLib/TcgEventLogRecordLib.inf"),
+        ("SecureBootVariableLib", "SecurityPkg/Library/SecureBootVariableLib/SecureBootVariableLib.inf"),
+        ("SecureBootVariableProvisionLib", "SecurityPkg/Library/SecureBootVariableProvisionLib/SecureBootVariableProvisionLib.inf"),
+    ]),
+    ("15 - CPU & APIC", [
+        ("BaseXApicLib", "UefiCpuPkg/Library/BaseXApicLib/BaseXApicLib.inf"),
+        ("BaseXApicX2ApicLib", "UefiCpuPkg/Library/BaseXApicX2ApicLib/BaseXApicX2ApicLib.inf"),
+        ("MtrrLib", "UefiCpuPkg/Library/MtrrLib/MtrrLib.inf"),
+        ("CpuPageTableLib", "UefiCpuPkg/Library/CpuPageTableLib/CpuPageTableLib.inf"),
+        ("MicrocodeLib", "UefiCpuPkg/Library/MicrocodeLib/MicrocodeLib.inf"),
+        ("DxeCpuCacheInfoLib", "UefiCpuPkg/Library/CpuCacheInfoLib/DxeCpuCacheInfoLib.inf"),
+        ("PeiCpuCacheInfoLib", "UefiCpuPkg/Library/CpuCacheInfoLib/PeiCpuCacheInfoLib.inf"),
+        ("DxeMpInitLib", "UefiCpuPkg/Library/MpInitLib/DxeMpInitLib.inf"),
+        ("PeiMpInitLib", "UefiCpuPkg/Library/MpInitLib/PeiMpInitLib.inf"),
+        ("MpInitLibUp", "UefiCpuPkg/Library/MpInitLibUp/MpInitLibUp.inf"),
+        ("DxeCpuExceptionHandlerLib", "UefiCpuPkg/Library/CpuExceptionHandlerLib/DxeCpuExceptionHandlerLib.inf"),
+        ("PeiCpuExceptionHandlerLib", "UefiCpuPkg/Library/CpuExceptionHandlerLib/PeiCpuExceptionHandlerLib.inf"),
+        ("SecPeiCpuExceptionHandlerLib", "UefiCpuPkg/Library/CpuExceptionHandlerLib/SecPeiCpuExceptionHandlerLib.inf"),
+        ("SmmCpuExceptionHandlerLib", "UefiCpuPkg/Library/CpuExceptionHandlerLib/SmmCpuExceptionHandlerLib.inf"),
+        ("CpuCommonFeaturesLib", "UefiCpuPkg/Library/CpuCommonFeaturesLib/CpuCommonFeaturesLib.inf"),
+        ("DxeRegisterCpuFeaturesLib", "UefiCpuPkg/Library/RegisterCpuFeaturesLib/DxeRegisterCpuFeaturesLib.inf"),
+        ("PeiRegisterCpuFeaturesLib", "UefiCpuPkg/Library/RegisterCpuFeaturesLib/PeiRegisterCpuFeaturesLib.inf"),
+        ("SecPeiDxeTimerLibUefiCpu", "UefiCpuPkg/Library/SecPeiDxeTimerLibUefiCpu/SecPeiDxeTimerLibUefiCpu.inf"),
+        ("SmmCpuFeaturesLib", "UefiCpuPkg/Library/SmmCpuFeaturesLib/SmmCpuFeaturesLib.inf"),
+        ("SmmCpuRendezvousLib", "UefiCpuPkg/Library/SmmCpuRendezvousLib/SmmCpuRendezvousLib.inf"),
+        ("SmmCpuSyncLib", "UefiCpuPkg/Library/SmmCpuSyncLib/SmmCpuSyncLib.inf"),
+        ("SmmRelocationLib", "UefiCpuPkg/Library/SmmRelocationLib/SmmRelocationLib.inf"),
+        ("IntelMmSaveStateLib", "UefiCpuPkg/Library/MmSaveStateLib/IntelMmSaveStateLib.inf"),
+        ("AmdMmSaveStateLib", "UefiCpuPkg/Library/MmSaveStateLib/AmdMmSaveStateLib.inf"),
+        ("MmUnblockMemoryLib", "UefiCpuPkg/Library/MmUnblockMemoryLib/MmUnblockMemoryLib.inf"),
     ]),
 ]
 
@@ -332,6 +395,30 @@ def extra_config_for(name: str):
         ])
     if name == "UefiShellLib":
         extra_inc.append(r"$(EDK_PATH)\ShellPkg\Include")
+    if name == "LzmaCustomDecompressLib":
+        extra_inc.extend([
+            r"$(EDK_PATH)\MdeModulePkg\Library\LzmaCustomDecompressLib",
+            r"$(EDK_PATH)\MdeModulePkg\Library\LzmaCustomDecompressLib\Sdk\C",
+        ])
+    if name == "TlsLib":
+        extra_inc.extend([
+            r"$(EDK_PATH)\CryptoPkg\Library\Include",
+            r"$(EDK_PATH)\CryptoPkg\Library\OpensslLib",
+            r"$(EDK_PATH)\CryptoPkg\Library\OpensslLib\OpensslGen\include",
+            r"$(EDK_PATH)\CryptoPkg\Library\OpensslLib\openssl\include",
+            r"$(EDK_PATH)\CryptoPkg\Library\TlsLib",
+        ])
+    if name in ("DxeCpuCacheInfoLib", "PeiCpuCacheInfoLib"):
+        extra_inc.append(r"$(EDK_PATH)\UefiCpuPkg\Library\CpuCacheInfoLib")
+    if name in ("DxeCpuExceptionHandlerLib", "PeiCpuExceptionHandlerLib", "SecPeiCpuExceptionHandlerLib", "SmmCpuExceptionHandlerLib"):
+        extra_inc.extend([
+            r"$(EDK_PATH)\UefiCpuPkg\Library\CpuExceptionHandlerLib",
+            r"$(EDK_PATH)\UefiCpuPkg\Library\CpuExceptionHandlerLib\X64",
+        ])
+    if name in ("DxeMpInitLib", "PeiMpInitLib"):
+        extra_inc.append(r"$(EDK_PATH)\UefiCpuPkg\Library\MpInitLib")
+    if name == "SmmRelocationLib":
+        extra_inc.append(r"$(EDK_PATH)\UefiCpuPkg\Library\SmmRelocationLib")
 
     return extra_inc, extra_defs, undef_defs, extra_opts, wpo
 
@@ -382,8 +469,8 @@ def write_vcxproj(name: str, proj_guid: str, sources_c: list, sources_nasm: list
     lines.append(f'      <WholeProgramOptimization>{"true" if wpo else "false"}</WholeProgramOptimization>')
     if name in ("BaseCryptLib", "RuntimeCryptLib", "PeiCryptLib", "SecCryptLib", "SmmCryptLib", "IntrinsicLib"):
         lines.append('      <IntrinsicFunctions>false</IntrinsicFunctions>')
-    if name in ("BaseCryptLib", "PeiCryptLib", "SmmCryptLib", "SmmIoLib", "SmmMemLib"):
-        lines.append('      <ForcedIncludeFiles>$(SolutionDir)GlueLib\\vshacks.h;$(EDK_PATH)\\MdePkg\\Include\\Pi\\PiDxeCis.h;$(EDK_PATH)\\MdePkg\\Include\\Pi\\PiPeiCis.h</ForcedIncludeFiles>')
+    if name in ("BaseCryptLib", "PeiCryptLib", "SmmCryptLib", "SmmIoLib", "SmmMemLib", "MmUnblockMemoryLib", "SecureBootVariableProvisionLib", "SmmCpuFeaturesLib", "DxeMpInitLib", "PeiMpInitLib", "DxeCpuExceptionHandlerLib", "PeiCpuExceptionHandlerLib", "SecPeiCpuExceptionHandlerLib", "SmmCpuExceptionHandlerLib", "SmmRelocationLib"):
+        lines.append('      <ForcedIncludeFiles>$(SolutionDir)GlueLib\\vshacks.h;$(EDK_PATH)\\MdePkg\\Include\\Pi\\PiDxeCis.h;$(EDK_PATH)\\MdePkg\\Include\\Pi\\PiPeiCis.h;$(EDK_PATH)\\MdePkg\\Include\\Pi\\PiMmCis.h;$(EDK_PATH)\\MdePkg\\Include\\Pi\\PiStatusCode.h</ForcedIncludeFiles>')
     elif name == "PeiReportStatusCodeLib":
         lines.append('      <ForcedIncludeFiles>$(SolutionDir)GlueLib\\vshacks.h;$(EDK_PATH)\\MdePkg\\Include\\PiPei.h</ForcedIncludeFiles>')
     if extra_defs:
@@ -396,7 +483,7 @@ def write_vcxproj(name: str, proj_guid: str, sources_c: list, sources_nasm: list
     if has_nasm:
         lines.extend([
             '    <NASM>',
-            '      <IncludePaths>$(EDK_PATH)\\MdePkg\\Include;$(EDK_PATH)\\MdePkg\\Include\\X64;$(EDK_PATH)\\MdePkg\\Library\\BaseLib\\X64;%(IncludePaths)</IncludePaths>',
+            '      <IncludePaths>$(EDK_PATH)\\MdePkg\\Include;$(EDK_PATH)\\MdePkg\\Include\\X64;$(EDK_PATH)\\MdePkg\\Library\\BaseLib\\X64;$(EDK_PATH)\\UefiCpuPkg\\Include;$(EDK_PATH)\\UefiCpuPkg\\Library\\MpInitLib;$(EDK_PATH)\\UefiCpuPkg\\Library\\MpInitLib\\X64;$(EDK_PATH)\\UefiCpuPkg\\Library\\SmmRelocationLib\\X64;%(IncludePaths)</IncludePaths>',
             '      <PreprocessorDefinitions>%(PreprocessorDefinitions)</PreprocessorDefinitions>',
             '    </NASM>',
         ])
@@ -408,6 +495,10 @@ def write_vcxproj(name: str, proj_guid: str, sources_c: list, sources_nasm: list
             if name == "OpensslLib" and s.endswith(r"OpensslStub\rand_pool.c"):
                 lines.append(f'    <ClCompile Include="{s}">')
                 lines.append('      <ObjectFileName>$(IntDir)stub_rand_pool.obj</ObjectFileName>')
+                lines.append('    </ClCompile>')
+            elif name in ("DxeMpInitLib", "PeiMpInitLib") and s.endswith(r"X64\AmdSev.c"):
+                lines.append(f'    <ClCompile Include="{s}">')
+                lines.append('      <ObjectFileName>$(IntDir)x64_AmdSev.obj</ObjectFileName>')
                 lines.append('    </ClCompile>')
             else:
                 lines.append(f'    <ClCompile Include="{s}" />')
@@ -433,7 +524,7 @@ def write_props():
     <OPENSSL_PATH>$(EDK_PATH)\CryptoPkg\Library\OpensslLib\openssl</OPENSSL_PATH>
   </PropertyGroup>
   <PropertyGroup>
-    <IncludePath>$(EDK_PATH)\MdePkg\Include;$(EDK_PATH)\MdePkg\Include\X64;$(EDK_PATH)\MdeModulePkg\Include;$(EDK_PATH)\ShellPkg\Include;$(EDK_PATH)\CryptoPkg\Include;$(EDK_PATH)\NetworkPkg\Include;$(OPENSSL_PATH)\include</IncludePath>
+    <IncludePath>$(EDK_PATH)\MdePkg\Include;$(EDK_PATH)\MdePkg\Include\X64;$(EDK_PATH)\MdeModulePkg\Include;$(EDK_PATH)\ShellPkg\Include;$(EDK_PATH)\CryptoPkg\Include;$(EDK_PATH)\NetworkPkg\Include;$(EDK_PATH)\SecurityPkg\Include;$(EDK_PATH)\UefiCpuPkg\Include;$(OPENSSL_PATH)\include</IncludePath>
   </PropertyGroup>
   <PropertyGroup Label="Configuration">
     <ConfigurationType>StaticLibrary</ConfigurationType>
@@ -537,7 +628,7 @@ def write_props():
     <OPENSSL_PATH>$(EDK_PATH)\CryptoPkg\Library\OpensslLib\openssl</OPENSSL_PATH>
   </PropertyGroup>
   <PropertyGroup>
-    <IncludePath>$(EDK_PATH)\MdePkg\Include;$(EDK_PATH)\MdePkg\Include\X64;$(EDK_PATH)\MdeModulePkg\Include;$(EDK_PATH)\ShellPkg\Include;$(EDK_PATH)\CryptoPkg\Include;$(EDK_PATH)\NetworkPkg\Include;$(OPENSSL_PATH)\include</IncludePath>
+    <IncludePath>$(EDK_PATH)\MdePkg\Include;$(EDK_PATH)\MdePkg\Include\X64;$(EDK_PATH)\MdeModulePkg\Include;$(EDK_PATH)\ShellPkg\Include;$(EDK_PATH)\CryptoPkg\Include;$(EDK_PATH)\NetworkPkg\Include;$(EDK_PATH)\SecurityPkg\Include;$(EDK_PATH)\UefiCpuPkg\Include;$(OPENSSL_PATH)\include</IncludePath>
     <LibraryPath>$(VISUALUEFI_ROOT)\EDK-II\$(Platform)\$(Configuration)</LibraryPath>
   </PropertyGroup>
   <PropertyGroup Label="Configuration">
