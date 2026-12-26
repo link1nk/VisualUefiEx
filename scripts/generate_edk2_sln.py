@@ -109,7 +109,7 @@ FOLDERS = [
         ("BaseHashApiLib", "CryptoPkg/Library/BaseHashApiLib/BaseHashApiLib.inf"),
     ]),
     ("09 - Glue & Compatibility", [
-        ("GlueLib", None),  # Custom VisualUefiEx2 project
+        ("GlueLib", None),  # Custom VisualUefiEx project
     ]),
     ("10 - PEI & SEC", [
         ("PeiCoreEntryPoint", "MdePkg/Library/PeiCoreEntryPoint/PeiCoreEntryPoint.inf"),
@@ -175,7 +175,7 @@ FOLDERS = [
 # Deterministic GUID generator
 NAMESPACE = uuid.UUID("7DEFAA61-169C-48B9-95B8-410B5493033B")
 def make_guid(name: str) -> str:
-    return "{" + str(uuid.uuid5(NAMESPACE, f"VisualUefiEx2:{name}")).upper() + "}"
+    return "{" + str(uuid.uuid5(NAMESPACE, f"VisualUefiEx:{name}")).upper() + "}"
 
 def parse_inf(inf_path: Path):
     """Parse an EDK2 .inf file for X64/MSFT sources and DEFINE macros."""

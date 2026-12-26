@@ -1,12 +1,8 @@
-# VisualUefiEx2
+# VisualUefiEx
 
 > **Modern, complete, 100% automated x86_64 UEFI development environment for Visual Studio 2022 using the latest EDK2 + OpenSSL 3.5.7.**
 
-`VisualUefiEx2` is the evolution of **VisualUefiEx**, rebuilt from the ground up for the latest `tianocore/edk2` (and its tracked **OpenSSL 3.5.7** submodule), organized into **12 clean Solution Folders** with **134 x86_64 `.lib` libraries** — zero ARM/RISC-V/IA32 clutter.
-
-It uses its own environment variable (`VISUALUEFI_ROOT_2`) so it can coexist side-by-side with `VisualUefiEx` (`VISUALUEFI_ROOT`) with zero conflicts.
-
-## Highlights vs. VisualUefiEx
+`VisualUefiEx` is a complete, automated x86_64 UEFI development environment rebuilt from the ground up for the latest `tianocore/edk2` (and its tracked **OpenSSL 3.5.7** submodule), organized into **12 clean Solution Folders** with **134 x86_64 `.lib` libraries** — zero ARM/RISC-V/IA32 clutter.
 
 - **Latest EDK2 + OpenSSL 3.5.7:** OpenSSL is pulled from EDK2's own submodule (`CryptoPkg/Library/OpensslLib/openssl`) guaranteeing exact version compatibility.
 - **134 x86_64 `.lib` Libraries (vs. 26):** Organized into 12 Solution Folders:
@@ -22,7 +18,7 @@ It uses its own environment variable (`VISUALUEFI_ROOT_2`) so it can coexist sid
   10. `10 - PEI & SEC` (22 libs: `PeiCoreEntryPoint`, `PeimEntryPoint`, `PeiServicesLib`, `PeiHobLib`, `PeiMemoryLib`, `PeiPciLibPciCfg2`, `BaseMemoryLibOptPei`, ...)
   11. `11 - DXE Core & Runtime` (15 libs: `DxeCoreEntryPoint`, `DxeCoreHobLib`, `DxeIoLibCpuIo2`, `DxeRngLib`, `DxeSmbusLib`, `DxeResetSystemLib`, `RuntimeResetSystemLib`, ...)
   12. `12 - SMM & Standalone MM` (16 libs: `SmmServicesTableLib`, `SmmIoLib`, `SmmMemLib`, `SmmPciExpressLib`, `MmServicesTableLib`, `StandaloneMmCoreEntryPoint`, `StandaloneMmDriverEntryPoint`, ...)
-- **Non-conflicting env var:** Uses `VISUALUEFI_ROOT_2` instead of `VISUALUEFI_ROOT`.
+- **Environment variable:** Uses `VISUALUEFI_ROOT` pointing to the repository root.
 - **Two ready-to-use C++17 Project Templates:** `UEFI Application` and `UEFI Driver`.
 - **Clean centralized property sheets:** `props\VisualUefi.default.props` and `props\VisualUefi.props`.
 - **Smart `Setup.bat`:** Auto-detects `NASM_PREFIX`, initializes missing submodules (`edk2` + `openssl`), compiles all 74 libraries in parallel (`/m`), sets `VISUALUEFI_ROOT_2`, and installs both VS 2022 templates.
@@ -30,7 +26,7 @@ It uses its own environment variable (`VISUALUEFI_ROOT_2`) so it can coexist sid
 ## Directory Structure
 
 ```text
-VisualUefiEx2/
+VisualUefiEx/
 ├── .gitignore
 ├── .gitmodules
 ├── README.md
@@ -62,8 +58,8 @@ VisualUefiEx2/
 ## Quick Start
 
 ```cmd
-git clone https://github.com/link1nk/VisualUefiEx2.git
-cd VisualUefiEx2
+git clone https://github.com/link1nk/VisualUefiEx.git
+cd VisualUefiEx
 .\Setup.bat
 ```
 
@@ -71,7 +67,7 @@ cd VisualUefiEx2
 1. Clone `tianocore/edk2` (`--depth 1`) and initialize its `openssl` submodule (following EDK2's recommendation against `--recursive`).
 2. Generate `EDK-II\EDK-II.sln` and all 134 x86_64 `.vcxproj` projects via `scripts\generate_edk2_sln.py`.
 3. Compile all 134 x86_64 libraries in `EDK-II\EDK-II.sln` (`Release|x64`).
-4. Set the persistent user environment variable `VISUALUEFI_ROOT_2`.
+4. Set the persistent user environment variable `VISUALUEFI_ROOT`.
 5. Install the `UEFI Application` and `UEFI Driver` templates into Visual Studio 2022.
 
 ## Usage

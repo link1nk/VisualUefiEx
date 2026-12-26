@@ -2,7 +2,7 @@
 setlocal EnableDelayedExpansion
 
 :: ==========================================================
-:: VisualUefiEx2 - Automated Setup Script (EDK2 + OpenSSL 3.5)
+:: VisualUefiEx - Automated Setup Script (EDK2 + OpenSSL 3.5)
 :: ==========================================================
 
 :: 1. Admin Privilege Check & Request
@@ -16,11 +16,11 @@ if %errorLevel% neq 0 (
 :: 2. Set Working Directory
 cd /d "%~dp0"
 set "CURRENT_DIR=%~dp0"
-set "VISUALUEFI_ROOT_2=%CURRENT_DIR:~0,-1%"
+set "VISUALUEFI_ROOT=%CURRENT_DIR:~0,-1%"
 
 echo ==========================================================
-echo   VisualUefiEx2 Setup (x86_64)
-echo   Root: %VISUALUEFI_ROOT_2%
+echo   VisualUefiEx Setup (x86_64)
+echo   Root: %VISUALUEFI_ROOT%
 echo ==========================================================
 echo.
 
@@ -48,10 +48,10 @@ if not exist "%NASM_PREFIX%nasm.exe" (
 )
 
 :: 4. Clone EDK2 & initialize OpenSSL submodule if not present
-if not exist "%VISUALUEFI_ROOT_2%\edk2\MdePkg\MdePkg.dec" (
+if not exist "%VISUALUEFI_ROOT%\edk2\MdePkg\MdePkg.dec" (
     echo.
     echo [+] Cloning latest EDK2 repository...
-    git clone --depth 1 https://github.com/tianocore/edk2.git "%VISUALUEFI_ROOT_2%\edk2"
+    git clone --depth 1 https://github.com/tianocore/edk2.git "%VISUALUEFI_ROOT%\edk2"
     if errorlevel 1 (
         echo [-] Failed to clone edk2 repository.
         pause
@@ -59,10 +59,10 @@ if not exist "%VISUALUEFI_ROOT_2%\edk2\MdePkg\MdePkg.dec" (
     )
 )
 
-if not exist "%VISUALUEFI_ROOT_2%\edk2\CryptoPkg\Library\OpensslLib\openssl\VERSION.dat" (
+if not exist "%VISUALUEFI_ROOT%\edk2\CryptoPkg\Library\OpensslLib\openssl\VERSION.dat" (
     echo.
     echo [+] Initializing OpenSSL submodule inside edk2...
-    git -C "%VISUALUEFI_ROOT_2%\edk2" submodule update --init --depth 1 CryptoPkg/Library/OpensslLib/openssl
+    git -C "%VISUALUEFI_ROOT%\edk2" submodule update --init --depth 1 CryptoPkg/Library/OpensslLib/openssl
     if errorlevel 1 (
         echo [-] Failed to initialize OpenSSL submodule.
         pause
@@ -79,7 +79,7 @@ if errorlevel 1 (
     pause
     exit /b 1
 )
-python "%VISUALUEFI_ROOT_2%\scripts\generate_edk2_sln.py"
+python "%VISUALUEFI_ROOT%\scripts\generate_edk2_sln.py"
 if errorlevel 1 (
     echo [-] Failed to generate EDK-II.sln.
     pause
@@ -117,7 +117,7 @@ echo [+] MSBuild found at: !MSBUILD!
 :: 6. Compile EDK-II.sln (Release|x64)
 echo.
 echo [+] Compiling EDK-II.sln (134 x86_64 libraries, parallel)...
-"!MSBUILD!" "%VISUALUEFI_ROOT_2%\EDK-II\EDK-II.sln" /p:Configuration=Release /p:Platform=x64 /m /nologo /v:minimal
+"!MSBUILD!" "%VISUALUEFI_ROOT%\EDK-II\EDK-II.sln" /p:Configuration=Release /p:Platform=x64 /m /nologo /v:minimal
 
 if errorlevel 1 (
   echo [-] Build failed.
@@ -127,16 +127,16 @@ if errorlevel 1 (
 
 echo [+] All EDK-II libraries built successfully!
 
-:: 7. Create USER Environment Variable (VISUALUEFI_ROOT_2)
+:: 7. Create USER Environment Variable (VISUALUEFI_ROOT)
 echo.
-echo [+] Setting USER environment variable VISUALUEFI_ROOT_2...
-setx VISUALUEFI_ROOT_2 "%VISUALUEFI_ROOT_2%" >nul
+echo [+] Setting USER environment variable VISUALUEFI_ROOT...
+setx VISUALUEFI_ROOT "%VISUALUEFI_ROOT%" >nul
 if errorlevel 1 (
-    echo [-] Failed to create VISUALUEFI_ROOT_2 environment variable.
+    echo [-] Failed to create VISUALUEFI_ROOT environment variable.
     pause
     exit /b 1
 )
-echo [+] VISUALUEFI_ROOT_2 = %VISUALUEFI_ROOT_2%
+echo [+] VISUALUEFI_ROOT = %VISUALUEFI_ROOT%
 
 :: 8. Install Visual Studio 2022 Project Templates
 echo.
@@ -155,25 +155,25 @@ if not exist "%TEMPLATES_DIR%" (
 )
 
 for %%T in ("UEFI Application.zip" "UEFI Driver.zip") do (
-    if exist "%VISUALUEFI_ROOT_2%\templates\%%~T" (
-        copy /y "%VISUALUEFI_ROOT_2%\templates\%%~T" "%TEMPLATES_DIR%\" >nul
+    if exist "%VISUALUEFI_ROOT%\templates\%%~T" (
+        copy /y "%VISUALUEFI_ROOT%\templates\%%~T" "%TEMPLATES_DIR%\" >nul
         if errorlevel 1 (
             echo [-] Failed to copy %%~T
         ) else (
             echo [+] Installed template: %%~T
         )
     ) else (
-        echo [-] Missing template: %VISUALUEFI_ROOT_2%\templates\%%~T
+        echo [-] Missing template: %VISUALUEFI_ROOT%\templates\%%~T
     )
 )
 
 echo.
 echo ==========================================================
-echo   [!] VisualUefiEx2 Setup COMPLETE!
+echo   [!] VisualUefiEx Setup COMPLETE!
 echo   1. Restart Visual Studio 2022 to refresh templates.
 echo   2. Create a new project and search for "UEFI".
 echo   3. Choose "UEFI Application" or "UEFI Driver".
-echo   Env var: VISUALUEFI_ROOT_2=%VISUALUEFI_ROOT_2%
+echo   Env var: VISUALUEFI_ROOT=%VISUALUEFI_ROOT%
 echo ==========================================================
 echo.
 
