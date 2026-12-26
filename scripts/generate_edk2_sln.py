@@ -414,6 +414,7 @@ def write_vcxproj(name: str, proj_guid: str, sources_c: list, sources_nasm: list
     (proj_dir / f"{name}.vcxproj").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 def write_props():
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
     # EDK-II/edk2.default.props
     (OUT_DIR / "edk2.default.props").write_text(r'''<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
