@@ -518,18 +518,18 @@ def write_props():
 </Project>
 ''', encoding="utf-8")
 
-    # props/VisualUefi.default.props (uses VISUALUEFI_ROOT_2!)
+    # props/VisualUefi.default.props (uses VISUALUEFI_ROOT)
     PROPS_DIR.mkdir(parents=True, exist_ok=True)
     (PROPS_DIR / "VisualUefi.default.props").write_text(r'''<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ImportGroup Label="PropertySheets" />
   <PropertyGroup Label="UserMacros">
-    <EDK_PATH>$(VISUALUEFI_ROOT_2)\edk2</EDK_PATH>
+    <EDK_PATH>$(VISUALUEFI_ROOT)\edk2</EDK_PATH>
     <OPENSSL_PATH>$(EDK_PATH)\CryptoPkg\Library\OpensslLib\openssl</OPENSSL_PATH>
   </PropertyGroup>
   <PropertyGroup>
     <IncludePath>$(EDK_PATH)\MdePkg\Include;$(EDK_PATH)\MdePkg\Include\X64;$(EDK_PATH)\MdeModulePkg\Include;$(EDK_PATH)\ShellPkg\Include;$(EDK_PATH)\CryptoPkg\Include;$(OPENSSL_PATH)\include</IncludePath>
-    <LibraryPath>$(VISUALUEFI_ROOT_2)\EDK-II\$(Platform)\$(Configuration)</LibraryPath>
+    <LibraryPath>$(VISUALUEFI_ROOT)\EDK-II\$(Platform)\$(Configuration)</LibraryPath>
   </PropertyGroup>
   <PropertyGroup Label="Configuration">
     <ConfigurationType>Application</ConfigurationType>
@@ -551,7 +551,7 @@ def write_props():
 </Project>
 ''', encoding="utf-8")
 
-    # props/VisualUefi.props (uses VISUALUEFI_ROOT_2!)
+    # props/VisualUefi.props (uses VISUALUEFI_ROOT)
     (PROPS_DIR / "VisualUefi.props").write_text(r'''<?xml version="1.0" encoding="utf-8"?>
 <Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ImportGroup Label="PropertySheets" />
@@ -562,9 +562,9 @@ def write_props():
     <TargetExt>.efi</TargetExt>
   </PropertyGroup>
   <PropertyGroup>
-    <LocalDebuggerCommand>$(VISUALUEFI_ROOT_2)\debugger\qemu.exe</LocalDebuggerCommand>
-    <LocalDebuggerCommandArguments>-name "VisualUefiEx2 Debugger" -drive file=OVMF_CODE-need-smm.fd,if=pflash,format=raw,unit=0,readonly=on -drive file=OVMF_VARS-need-smm.fd,if=pflash,format=raw,unit=1 -drive file=fat:rw:$(SolutionDir)$(Platform)\$(Configuration)\,media=disk,if=virtio,format=raw -drive file=UefiShell.iso,format=raw -m 512 -machine q35,smm=on -nodefaults -vga std -global driver=cfi.pflash01,property=secure,value=on -global ICH9-LPC.disable_s3=1</LocalDebuggerCommandArguments>
-    <LocalDebuggerWorkingDirectory>$(VISUALUEFI_ROOT_2)\debugger</LocalDebuggerWorkingDirectory>
+    <LocalDebuggerCommand>$(VISUALUEFI_ROOT)\debugger\qemu.exe</LocalDebuggerCommand>
+    <LocalDebuggerCommandArguments>-name "VisualUefiEx Debugger" -drive file=OVMF_CODE-need-smm.fd,if=pflash,format=raw,unit=0,readonly=on -drive file=OVMF_VARS-need-smm.fd,if=pflash,format=raw,unit=1 -drive file=fat:rw:$(SolutionDir)$(Platform)\$(Configuration)\,media=disk,if=virtio,format=raw -drive file=UefiShell.iso,format=raw -m 512 -machine q35,smm=on -nodefaults -vga std -global driver=cfi.pflash01,property=secure,value=on -global ICH9-LPC.disable_s3=1</LocalDebuggerCommandArguments>
+    <LocalDebuggerWorkingDirectory>$(VISUALUEFI_ROOT)\debugger</LocalDebuggerWorkingDirectory>
     <LocalDebuggerDebuggerType>Script</LocalDebuggerDebuggerType>
     <DebuggerFlavor>WindowsLocalDebugger</DebuggerFlavor>
   </PropertyGroup>
@@ -582,7 +582,7 @@ def write_props():
       <BufferSecurityCheck>false</BufferSecurityCheck>
       <ControlFlowGuard>false</ControlFlowGuard>
       <FunctionLevelLinking>true</FunctionLevelLinking>
-      <ForcedIncludeFiles>$(VISUALUEFI_ROOT_2)\EDK-II\GlueLib\vshacks.h</ForcedIncludeFiles>
+      <ForcedIncludeFiles>$(VISUALUEFI_ROOT)\EDK-II\GlueLib\vshacks.h</ForcedIncludeFiles>
       <CallingConvention />
       <TreatWChar_tAsBuiltInType>false</TreatWChar_tAsBuiltInType>
       <StringPooling>true</StringPooling>

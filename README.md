@@ -21,7 +21,7 @@
 - **Environment variable:** Uses `VISUALUEFI_ROOT` pointing to the repository root.
 - **Two ready-to-use C++17 Project Templates:** `UEFI Application` and `UEFI Driver`.
 - **Clean centralized property sheets:** `props\VisualUefi.default.props` and `props\VisualUefi.props`.
-- **Smart `Setup.bat`:** Auto-detects `NASM_PREFIX`, initializes missing submodules (`edk2` + `openssl`), compiles all 74 libraries in parallel (`/m`), sets `VISUALUEFI_ROOT_2`, and installs both VS 2022 templates.
+- **Smart `Setup.bat`:** Auto-detects `NASM_PREFIX`, initializes `edk2` + `openssl`, generates and compiles all 134 libraries in parallel (`/m`), sets `VISUALUEFI_ROOT`, and installs both VS 2022 templates.
 
 ## Directory Structure
 
