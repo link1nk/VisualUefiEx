@@ -870,7 +870,7 @@ def write_props():
   </PropertyGroup>
   <PropertyGroup>
     <LocalDebuggerCommand>$(VISUALUEFI_ROOT)\debugger\qemu.exe</LocalDebuggerCommand>
-    <LocalDebuggerCommandArguments>-name "VisualUefiEx Debugger" -drive file=OVMF_CODE-need-smm.fd,if=pflash,format=raw,unit=0,readonly=on -drive file=OVMF_VARS-need-smm.fd,if=pflash,format=raw,unit=1 -drive file=fat:rw:$(SolutionDir)$(Platform)\$(Configuration)\,media=disk,if=virtio,format=raw -drive file=UefiShell.iso,format=raw -m 512 -machine q35,smm=on -nodefaults -vga std -global driver=cfi.pflash01,property=secure,value=on -global ICH9-LPC.disable_s3=1</LocalDebuggerCommandArguments>
+    <LocalDebuggerCommandArguments>-name "VisualUefiEx Debugger" -drive file=OVMF_CODE-need-smm.fd,if=pflash,format=raw,unit=0,readonly=on -drive file=OVMF_VARS-need-smm.fd,if=pflash,format=raw,unit=1 -drive file=fat:rw:$(SolutionDir)$(Platform)\$(Configuration)\,media=disk,if=virtio,format=raw -drive file=UefiShell.iso,format=raw -netdev user,id=net0 -device virtio-net-pci,netdev=net0 -m 512 -machine q35,smm=on -nodefaults -vga std -global driver=cfi.pflash01,property=secure,value=on -global ICH9-LPC.disable_s3=1</LocalDebuggerCommandArguments>
     <LocalDebuggerWorkingDirectory>$(VISUALUEFI_ROOT)\debugger</LocalDebuggerWorkingDirectory>
     <LocalDebuggerDebuggerType>Script</LocalDebuggerDebuggerType>
     <DebuggerFlavor>WindowsLocalDebugger</DebuggerFlavor>
