@@ -47,13 +47,13 @@ if not exist "%NASM_PREFIX%nasm.exe" (
     exit /b 1
 )
 
-:: 4. Ensure EDK2 & OpenSSL submodules are initialized
+:: 4. Clone EDK2 & initialize OpenSSL submodule if not present
 if not exist "%VISUALUEFI_ROOT_2%\edk2\MdePkg\MdePkg.dec" (
     echo.
-    echo [+] Initializing edk2 submodule...
-    git submodule update --init --depth 1 edk2
+    echo [+] Cloning latest EDK2 repository...
+    git clone --depth 1 https://github.com/tianocore/edk2.git "%VISUALUEFI_ROOT_2%\edk2"
     if errorlevel 1 (
-        echo [-] Failed to initialize edk2 submodule.
+        echo [-] Failed to clone edk2 repository.
         pause
         exit /b 1
     )

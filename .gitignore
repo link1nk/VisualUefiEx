@@ -5,6 +5,7 @@
 *.user
 *.VC.db
 .vs/
+edk2/
 EDK-II/
 x64/
 debugger/stderr.txt
