@@ -41,7 +41,7 @@
 | **Git** | For cloning repositories and submodules |
 | **Python 3.x** | Used to generate `EDK-II.sln` and all 212 `.vcxproj` files |
 | **Visual Studio 2022** | With the **Desktop development with C++** workload |
-| **NASM** | Auto-detected at `C:\Program Files\NASM\` (or set `NASM_PREFIX` with a trailing `\`) |
+| **NASM** | Auto-detected at `C:\Program Files\NASM\` |
 
 ---
 
